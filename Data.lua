@@ -329,7 +329,10 @@ D.FOOD_TRAITS = {
   { { "soupe", "soup", "bouillon", "broth", "chowder", "potage" },
     { hydrate = 1, temp = 3 } },                                   -- soup: hot, and it quenches a little
   { { "ragoût", "ragout", "stew", "goulash" }, { nourish = 3, temp = 3 } }, -- stew: hot and filling
-  { { "épicé", "spiced", "spicy", "piment", "chili" }, { temp = 2 } },      -- spices warm you
+  { { "épicé", "spiced", "spicy", "piment", "chili" }, { temp = 3 } },      -- spices warm you (a spicy soup: 3 + 3)
+  -- dishes made with Hot Spices (2026-11-28): a spicy stew warms you a lot, a spicy dish less
+  { { "gombo", "gumbo" }, { nourish = 3, hydrate = 1, temp = 6 } },         -- Crocolisk Gumbo
+  { { "araignée fondante", "spider cake", "palourdes gobelines", "deviled clams" }, { temp = 3 } },
   { { "lait", "milk" }, { nourish = 1 } },                                  -- milk feeds a little
   { { "glacé", "ice cold", "frozen", "frosty" }, { temp = -3 } },           -- iced
 }

@@ -282,6 +282,19 @@ local function IsBland(link)
   return false
 end
 
+-- A dish with its own line, by words in its name (D.DISH_LINES): the moment's key, or nil
+local function DishLine(link)
+  local name = link and link:match("%[(.-)%]")
+  if not name then return nil end
+  name = name:lower()
+  for _, d in ipairs(D.DISH_LINES or {}) do
+    for _, w in ipairs(d[1]) do
+      if name:find(w, 1, true) then return d[2] end
+    end
+  end
+  return nil
+end
+
 -- chained: you're still seated, starting the next item right after the last one
 local function MealLine(drink, tries, chained)
   -- (not "KT.LastFood and KT.LastFood(6)": "and" would keep only the first value, the id)
@@ -290,6 +303,13 @@ local function MealLine(drink, tries, chained)
   if last then itemID, link = last(6) end
   if not link and tries < 2 then
     After(1.5, function() MealLine(drink, tries + 1, chained) end, "meal")
+    return
+  end
+  -- a dish with its own line (the spider cake: better than it sounds, thanks to the spices)
+  local dish = link and not drink and DishLine(link)
+  if dish and D.MOMENTS[dish] then
+    CountMeal(itemID, "food") -- (still in your food diary)
+    Play(dish, { item = link })
     return
   end
   -- not appetizing (stale bread, spider meat...): its own line, and no "first taste" delight

@@ -23,6 +23,7 @@ D.MOMENT_RULES = {
   eat             = { cd = 900,  chance = 1, gap = 20 },
   eatItem         = { cd = 900,  chance = 1, gap = 20, shares = "eat" },
   eatBland        = { cd = 900,  chance = 0.6, gap = 20, shares = "eat" }, -- stale bread, spider meat... (D.BLAND_WORDS)
+  eatSpiderCake   = { cd = 900,  chance = 1, gap = 20, shares = "eat" }, -- a dish with its own line (D.DISH_LINES)
   drink           = { cd = 900,  chance = 1, gap = 20 },
   drinkItem       = { cd = 900,  chance = 1, gap = 20, shares = "drink" },
   drinkWater      = { cd = 900,  chance = 1, gap = 20, shares = "drink" },
@@ -1651,6 +1652,17 @@ D.MOMENTS.eatBland = {
   { draft = true,
     en = "Not the best meal of your life, but your stomach won't complain.",
     fr = "Pas le meilleur repas de votre vie, mais votre estomac ne s'en plaindra pas." },
+}
+
+-- Dishes with their own line, by words in their name (checked before D.BLAND_WORDS):
+-- { words, moment key }. {item} = the dish.
+D.DISH_LINES = {
+  { { "araignée fondante", "spider cake" }, "eatSpiderCake" }, -- Gooey Spider Cake: Hot Spices do wonders
+}
+D.MOMENTS.eatSpiderCake = {
+  { draft = true,
+    en = "You bite warily into your {item}. The spices sting your tongue, the meat melts… and you take another bite without thinking.",
+    fr = "Vous mordez avec méfiance dans votre {item}. Les épices piquent la langue, la chair fond… et vous reprenez une bouchée sans réfléchir." },
 }
 
 -- NPC personalities (2026-11-14): an NPC with one (D.NPCS[id].persona) gets these "you're a
