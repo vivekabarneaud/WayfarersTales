@@ -757,6 +757,8 @@ local TIRED_LIGHT_2 = { draft = true, always = true,
 
 -- Napping (/sleep): lying down, then waking up when you move (full or not quite)
 D.NAP_RATE = 0.5       -- energy points per second while napping (about 3 min from empty to full)
+D.NAP_RATE_COSY = 0.8  -- ...at an inn or by a fire (about 2 min): the only way to be fully rested is to sleep
+D.REST_ENERGY_CAP = 60 -- an inn, a house in town, seated by a campfire: rest up to this (more takes a nap)
 D.NAP_FULL = 95        -- waking up at this much energy or more: "fully rested"
 D.SIT_RATE = 0.05      -- sitting down elsewhere than an inn or a campfire...
 D.SIT_ENERGY_CAP = 50  -- ...helps a little, up to this (so does dozing off AFK, and wandering around town)

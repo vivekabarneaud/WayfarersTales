@@ -591,32 +591,36 @@ function E.Tick()
   end
 
   -- Energy: ~2h of adventuring from rested to exhausted.
-  -- Fully rested: indoors and still in a resting place (an inn, a house in town), sitting
-  -- by a campfire, eating or drinking, or napping (/sleep, fast).
-  -- Up to 50 only (D.SIT_ENERGY_CAP): anywhere else in town, sitting down elsewhere, dozing off (AFK).
-  -- Standing still only stops the drop.
+  -- Only sleep fully rests you: a nap (/sleep), faster at an inn or by a fire.
+  -- Up to 60 (D.REST_ENERGY_CAP): indoors and still in a resting place (an inn, a house in
+  -- town), seated by a campfire.
+  -- Up to 50 (D.SIT_ENERGY_CAP): eating or drinking, anywhere else in town, sitting down
+  -- elsewhere, dozing off (AFK).
+  -- Above what you're doing allows, it holds. Standing still only stops the drop.
   if (moving or env.combat) and (sitting or napping) then E.StandUp() end
   -- (why: what's happening to your energy right now, for the Body tab's tooltip)
-  local recover, why, tempWhy, sickWhy = 0, nil, nil, nil
-  local function rest(rate, key) if rate > recover then recover, why = rate, key end end
-  if env.seatedAtFire then rest(0.15, "fire") end
-  if env.eating or env.drinking then rest(0.08, "meal") end
-  if env.resting and env.indoors and not moving then rest(0.05, "indoors") end
-  if napping then rest(D.NAP_RATE, "nap") end
-  if recover > 0 then
-    state.energy = Clamp(state.energy + recover * dt)
-  elseif env.resting then
-    -- in town: you get your breath back, up to 50 (above that, it holds)
-    why = state.energy < D.SIT_ENERGY_CAP and "town" or "hold"
-    if state.energy < D.SIT_ENERGY_CAP then
-      state.energy = math.min(D.SIT_ENERGY_CAP, state.energy + 0.05 * dt)
-    end
-  elseif sitting or env.afk then
-    -- (dozing off AFK: like sitting down, not a real night's rest)
-    why = state.energy < D.SIT_ENERGY_CAP and (sitting and "sit" or "afk") or "hold"
-    if state.energy < D.SIT_ENERGY_CAP then
-      state.energy = math.min(D.SIT_ENERGY_CAP, state.energy + D.SIT_RATE * dt)
-    end
+  local why, tempWhy, sickWhy = nil, nil, nil
+  local cosy = env.seatedAtFire or env.atFire or (env.resting and env.indoors)
+  local rate, cap, any = 0, 0, false
+  -- the fastest of what you're doing that can still take you higher
+  local function rest(r, upTo, key)
+    any = true
+    if state.energy < upTo and r > rate then rate, cap, why = r, upTo, key end
+  end
+  if napping then
+    if cosy then rest(D.NAP_RATE_COSY, 100, "napCosy") else rest(D.NAP_RATE, 100, "nap") end
+  end
+  if env.seatedAtFire then rest(0.15, D.REST_ENERGY_CAP, "fire") end
+  if env.resting and env.indoors and not moving then rest(0.05, D.REST_ENERGY_CAP, "indoors") end
+  if env.eating or env.drinking then rest(0.08, D.SIT_ENERGY_CAP, "meal") end
+  if env.resting then rest(0.05, D.SIT_ENERGY_CAP, "town") end
+  if sitting then rest(D.SIT_RATE, D.SIT_ENERGY_CAP, "sit") end
+  if env.afk then rest(D.SIT_RATE, D.SIT_ENERGY_CAP, "afk") end -- (dozing off: not a real sleep)
+  if rate > 0 then
+    state.energy = math.min(cap, state.energy + rate * dt)
+  elseif any then
+    -- resting, but already as high as that rest goes: it holds (only a nap goes further)
+    why = state.energy < D.REST_ENERGY_CAP and "hold" or "holdNap"
   elseif not moving and not env.combat and not env.swimming then
     -- standing still: you don't get more tired, but you don't rest either
     why = "still"
@@ -759,8 +763,9 @@ function E.BarTip(key)
   elseif key == "energy" then
     local why = E.energyWhy
     if why and T.energy[why] then
-      local good = why ~= "walk" and why ~= "ride" and why ~= "fight" and why ~= "swim" and why ~= "still" and why ~= "hold"
-      add(T.energy[why], good and UP or (why == "still" or why == "hold") and NEUTRAL or DOWN)
+      local held = why == "still" or why == "hold" or why == "holdNap"
+      local good = not held and why ~= "walk" and why ~= "ride" and why ~= "fight" and why ~= "swim"
+      add(T.energy[why], good and UP or held and NEUTRAL or DOWN)
     end
     if E.energyTempWhy then add(T.energy[E.energyTempWhy], DOWN) end
     if E.energySick then add(T.energy.sick, DOWN) end
