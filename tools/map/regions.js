@@ -475,159 +475,439 @@ window.WT_REGIONS = {
                         "zone":  1440,
                         "name":  "Ruines de Chimétoile",
                         "note":  "gloomy, there  is a donut shaped lake with an island in the middle, with ancient ruins (elven?).  The ground is mostly moss, more than the other places in ashenvale, and there are moss elementals roaming.",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#e6194b",
                         "cells":  "jsx.4.5f.6.5d.8.5b.a.5a.a.5a.b.58.c.58.c.58.b.59.b.59.b.5a.9.5c.7.5f.4.91v",
                         "photos":  [
                                        "rmwxznu5foqt-mwxzopx9hu.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "mossy ruins",
+                                      "air":  -2,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "indoors":  false,
+                                                                     "moving":  true,
+                                                                     "onFoot":  true
+                                                                 },
+                                                        "fr":  "La mousse est si épaisse ici que vos pas ne font aucun bruit.",
+                                                        "en":  "The moss is so thick here that your steps make no sound."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "indoors":  false,
+                                                                     "moving":  true,
+                                                                     "onFoot":  true
+                                                                 },
+                                                        "fr":  "Des grenouilles se taisent à votre approche, puis reprennent derrière vous.",
+                                                        "en":  "Frogs fall silent as you approach, then start up again behind you."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmwy0fkvm5f3",
                         "zone":  1431,
                         "name":  "Tranquil gardens cemetery",
                         "note":  "Very gloomy and misty graveyard with lit torches, skeletons roaming around and a ghoul in the building. There are many tombstones with \"tombeline\" plant growing.",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#f032e6",
                         "cells":  "khr.2.5g.6.5d.8.5b.a.5a.a.5a.a.59.c.58.c.58.c.59.b.5a.a.5a.a.5b.8.5d.6.5f.3.87i",
                         "photos":  [
                                        "rmwy0fkvm5f3-mwy0g4ona6.jpg",
                                        "rmwy0fkvm5f3-mwy0hpqw2i.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "cemetery",
+                                      "air":  -2,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "indoors":  false
+                                                                 },
+                                                        "fr":  "Dans la terre retournée des tombes, des asticots se tortillent.",
+                                                        "en":  "In the turned earth of the graves, maggots wriggle."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "indoors":  false
+                                                                 },
+                                                        "fr":  "La brume vous laisse une humidité froide sur la peau, et un goût de terre dans la bouche.",
+                                                        "en":  "The mist leaves a cold damp on your skin, and a taste of earth in your mouth."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "indoors":  false
+                                                                 },
+                                                        "fr":  "La tombeline dégage une odeur de terre mouillée, celle des tombes fraîchement creusées.",
+                                                        "en":  "The grave moss gives off a smell of wet earth, the smell of freshly dug graves."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "near":  [
+                                                                                  "squelette",
+                                                                                  "skeleton"
+                                                                              ]
+                                                                 },
+                                                        "fr":  "Un squelette passe tout près : ses os grincent comme une vieille porte.",
+                                                        "en":  "A skeleton passes close by: its bones creak like an old door."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0acq2s65i",
                         "zone":  1431,
                         "name":  "Ogre cave",
                         "note":  "It should be hot in here. There is meat hanging from iron hooks. There are little smoke coming from the earth (little volcanoes or something?) and it is lit by many torches",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#bfef45",
                         "cells":  "nnx.1.5i.3.5h.4.5g.4.5g.5.5f.5.5f.5.5f.4.5g.4.5h.2.5t5",
                         "photos":  [
                                        "rmx0acq2s65i-mx0aewxcyp.jpg",
                                        "rmx0acq2s65i-mx0afhcyd8.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "ogre cave",
+                                      "air":  8,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Des mouches tournent autour de la viande suspendue aux crochets, dans un bourdonnement lourd.",
+                                                        "en":  "Flies circle the meat hanging from the hooks, with a heavy buzz."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Des bouffées tièdes montent des fissures du sol, avec une odeur de soufre.",
+                                                        "en":  "Warm puffs rise from cracks in the ground, smelling of sulphur."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0amavcxx9",
                         "zone":  1431,
                         "name":  "Catacombs",
                         "note":  "",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#fabed4",
                         "cells":  "adi.2.5i.3.5g.4.5g.4.5g.4.5g.3.5i.2.jk8",
                         "photos":  [
                                        "rmx0amavcxx9-mx0ammsr1f.jpg",
                                        "rmx0amavcxx9-mx0amx29qb.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "catacombs",
+                                      "air":  -4,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "L\u0027air froid sent la terre et la chair gâtée. Les goules ne sont jamais loin, et leur odeur non plus.",
+                                                        "en":  "The cold air smells of earth and rotten flesh. The ghouls are never far, and neither is their smell."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Des racines percent la voûte et vous frôlent les cheveux, froides et humides.",
+                                                        "en":  "Roots poke through the ceiling and brush your hair, cold and damp."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0cw05v2ls",
                         "zone":  1431,
                         "name":  "Little patch of mushrooms",
                         "note":  "Just a little patch of mushrooms next to the path that i found cool.",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#469990",
                         "cells":  "9dc.1.5j.2.5h.3.5h.3.5i.2.kvi",
                         "photos":  [
                                        "rmx0cw05v2ls-mx0cwehu2z.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "mushrooms",
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "indoors":  false
+                                                                 },
+                                                        "fr":  "Une odeur de sous-bois humide monte des champignons. Une limace y a laissé sa trace argentée.",
+                                                        "en":  "A smell of damp undergrowth rises from the mushrooms. A slug has left its silvery trail across them."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0f5c31iyb",
                         "zone":  1455,
                         "name":  "Tinker Town",
                         "note":  "Gnome district with giant cogs moving in the middle, steampunk pipes and big pumps, barrels of oil. The floor is metal, everything is metal. There is a firework vendor, alchemy and engineering masters. It\u0027s pretty far from the forge so maybe it could be less hot in here (currently is 28°C)",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#e6194b",
                         "cells":  "d2e.3.5h.3.5h.4.5g.5.5f.a.53.7.1.a.52.i.51.k.4z.l.2.1.4w.l.1.3.4v.p.4v.p.4u.q.4u.p.4v.p.4v.o.4x.m.4z.l.50.k.51.3.1.g.56.f.55.f.54.g.53.h.52.h.52.f.55.6.1.7.56.5.3.5.58.3.dh6",
                         "photos":  [
                                        "rmx0f5c31iyb-mx0f67z8je.jpg",
                                        "rmx0f5c31iyb-mx0f8zy08k.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "gnome district",
+                                      "air":  -6,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Le vacarme ne s\u0027arrête jamais : cliquetis, sifflements, coups de marteau. Il faut presque crier pour s\u0027entendre.",
+                                                        "en":  "The din never stops: clanking, hissing, hammering. You almost have to shout to hear yourself."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Le sol de métal vibre sous vos pieds, et le grondement des engrenages vous résonne jusque dans les dents.",
+                                                        "en":  "The metal floor shakes under your feet, and the grinding of the cogs rattles right into your teeth."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Une odeur d\u0027huile de machine et de cuivre chaud vous colle aux vêtements.",
+                                                        "en":  "A smell of machine oil and hot copper clings to your clothes."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0faduxnfr",
                         "zone":  1455,
                         "name":  "Military ward center",
                         "note":  "Steaming hot coals in the middle, temperature should rise",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#3cb44b",
-                        "cells":  "luq.5.5e.8.5b.a.59.c.57.d.57.e.56.e.55.g.54.g.54.g.54.g.54.g.54.g.54.g.55.f.55.f.55.f.56.e.56.e.56.d.57.b.5a.9.5c.8.5d.5.5gh"
+                        "cells":  "luq.5.5e.8.5b.a.59.c.57.d.57.e.56.e.55.g.54.g.54.g.54.g.54.g.54.g.54.g.55.f.55.f.55.f.56.e.56.e.56.d.57.b.5a.9.5c.8.5d.5.5gh",
+                        "final":  {
+                                      "kind":  "coals",
+                                      "air":  6,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Une escarbille saute des braises et grésille sur la pierre, tout près de votre pied.",
+                                                        "en":  "A spark jumps from the coals and sizzles out on the stone, right by your foot."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "La chaleur des braises vous sèche les lèvres.",
+                                                        "en":  "The heat of the coals dries your lips."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0fdputxqo",
                         "zone":  1455,
                         "name":  "Center of the great forge",
                         "note":  "I think it should be near 50°C around here",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#4363d8",
                         "cells":  "b1b.1.5i.3.5g.6.5d.7.5c.9.5a.b.58.c.58.c.57.d.57.c.58.c.57.d.57.c.57.d.57.d.57.c.57.d.57.c.57.d.58.c.58.b.5a.9.5b.9.5c.7.5d.6.5e.5.5g.4.ftg",
                         "photos":  [
                                        "rmx0fdputxqo-mx0fei73js.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "forge",
+                                      "air":  20,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Une fine poussière de suie se dépose sur vos mains. Ici, même l\u0027air a un goût de métal.",
+                                                        "en":  "A fine dust of soot settles on your hands. Here, even the air tastes of metal."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0flbl8fjp",
                         "zone":  1455,
                         "name":  "The grid",
                         "note":  "You walk on metal threads right above lava. It\u0027s hot, and impressive",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#f58231",
                         "cells":  "azr.1.5j.1.5i.2.5i.2.5i.2.5i.1.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5h.3.5h.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5j.1.5j.2.5i.2.5i.2.5i.2.5j.1.5j.1.5j.1.5j.2.5i.2.5i.2.5i.2.5i.2.5j.1.5j.1.5j.2.5i.2.5i.2.5j.1.rt.2.5i.2.5i.2.5i.2.5j.2.5i.2.5j.2.5i.2.5j.2.5i.2.5j.2.5i.1.ma.1.5j.2.5i.2.5j.2.5i.3.5i.2.5j.2.5j.3.5h.3.5i.2.gr.1.5i.3.5i.3.5i.3.5i.3.5i.4.5h.4.5i.4.5h.5.5h.6.5g.7.5f.a.8.1.54.g.58.c.565",
                         "photos":  [
                                        "rmx0flbl8fjp-mx0hfkjym0.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "grid over lava",
+                                      "air":  15,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Une bouffée d\u0027air brûlant monte entre les barreaux et vous sèche les yeux.",
+                                                        "en":  "A gust of scorching air rises between the bars and dries your eyes."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "moving":  true,
+                                                                     "onFoot":  true,
+                                                                     "boots":  true
+                                                                 },
+                                                        "fr":  "La chaleur du fer traverse vos {boots}.",
+                                                        "en":  "The heat of the iron comes through your {boots}."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "moving":  true,
+                                                                     "onFoot":  true,
+                                                                     "boots":  false
+                                                                 },
+                                                        "fr":  "Le fer est brûlant sous vos pieds nus : vous pressez le pas.",
+                                                        "en":  "The iron is scorching under your bare feet: you walk faster."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0frl4smtx",
                         "zone":  1455,
                         "name":  "The mystic ward",
                         "note":  "Could be fresher, there is a basin in the middle",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#911eb4",
                         "cells":  "2zd.2.5g.7.5c.9.5b.a.59.b.59.c.57.d.57.d.56.e.55.f.54.g.53.h.51.j.4z.l.4y.l.4y.l.4y.m.4x.m.4y.l.4y.m.4y.m.4y.l.4z.l.4z.l.4z.k.50.k.50.j.52.h.53.g.55.c.59.6.5g.2.n3u",
                         "photos":  [
                                        "rmx0frl4smtx-mx0fse1t2h.jpg",
                                        "rmx0frl4smtx-mx0fspgpqo.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "mystic ward",
+                                      "air":  -8,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Un léger crépitement de magie flotte dans l\u0027air et vous fait dresser les poils des bras.",
+                                                        "en":  "A faint crackle of magic hangs in the air and makes the hair on your arms stand up."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Le grondement des forges s\u0027efface en un murmure lointain. Vous vous entendez enfin penser.",
+                                                        "en":  "The rumble of the forges fades to a distant murmur. At last you can hear yourself think."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0ftmhkkrm",
                         "zone":  1455,
                         "name":  "Forlorn cavern",
                         "note":  "Maybe the freshest place. Lit by braseros but is crude and dark and there is water.",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#42d4f4",
                         "cells":  "2jk.c.52.3.1.f.4z.m.4y.m.4x.n.4x.n.4x.n.4x.n.4x.m.4z.l.4z.k.51.d.57.c.58.c.58.c.57.d.57.c.58.c.58.c.58.c.58.c.58.c.58.b.59.b.59.b.59.a.5a.9.5c.8.5d.6.o00",
                         "photos":  [
                                        "rmx0ftmhkkrm-mx0fufm9yb.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "cavern",
+                                      "air":  -12,
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Une goutte d\u0027eau glacée tombe de la voûte et vous coule dans le cou.",
+                                                        "en":  "An icy drop falls from the ceiling and runs down your neck."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Ça sent la roche humide. La chaleur des braseros ne va guère plus loin que leur lumière.",
+                                                        "en":  "It smells of damp rock. The braziers\u0027 warmth barely reaches past their light."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0h9bvyqzm",
                         "zone":  1455,
                         "name":  "The library",
                         "note":  "quiet, there are books everywhere, with many stories we can actually read. ",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#f032e6",
                         "cells":  "29y.4.5f.6.5e.7.5c.9.5b.9.5b.9.5a.a.5a.a.5b.9.5b.9.5b.8.5c.8.5d.6.5f.4.qku",
                         "photos":  [
                                        "rmx0h9bvyqzm-mx0h9zwo2w.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "library",
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Ça sent le vieux papier, le cuir des reliures et l\u0027huile de lampe. Même vos pas semblent baisser la voix.",
+                                                        "en":  "It smells of old paper, leather bindings and lamp oil. Even your footsteps seem to lower their voice."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "still":  true
+                                                                 },
+                                                        "fr":  "Vous ouvrez un livre au hasard : une chronique des premiers rois nains. Vous en lisez trois pages avant de vous rappeler que la route vous attend.",
+                                                        "en":  "You open a book at random: a chronicle of the first dwarven kings. You read three pages before you remember the road is waiting."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "still":  true
+                                                                 },
+                                                        "fr":  "Vous suivez du doigt une vieille carte de Khaz Modan, couverte de notes à l\u0027encre pâlie. Tant d\u0027endroits que vous n\u0027avez pas encore vus…",
+                                                        "en":  "You trace an old map of Khaz Modan with your finger, covered in notes in faded ink. So many places you haven\u0027t seen yet…"
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "still":  true
+                                                                 },
+                                                        "fr":  "Un livre attire votre regard, puis un autre. Vous pourriez passer des jours ici, rien qu\u0027à lire.",
+                                                        "en":  "One book catches your eye, then another. You could spend days here, just reading."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "when":  {
+                                                                     "calm":  true
+                                                                 },
+                                                        "fr":  "Quelque part, une page se tourne. Puis le silence revient.",
+                                                        "en":  "Somewhere, a page turns. Then the silence returns."
+                                                    }
+                                                ]
+                                  }
                     },
                     {
                         "id":  "rmx0hbmphinf",
                         "zone":  1455,
                         "name":  "Archaeology district",
                         "note":  "There are relics, skeletons, very precious things from the past.",
-                        "status":  "note",
+                        "status":  "approved",
                         "color":  "#bfef45",
                         "cells":  "k8.3.5g.5.5e.7.5d.7.5c.9.5b.a.5a.b.59.b.59.c.58.d.58.d.57.e.57.e.59.b.59.c.59.b.5a.b.5a.a.5a.b.5b.a.5a.a.5b.a.5b.a.5a.a.5b.a.5a.a.5b.a.5b.9.5b.a.5b.9.5b.a.5b.9.5c.9.5b.9.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.8.5d.7.5d.7.5e.5.5f.5.5h.1.l0s",
                         "photos":  [
                                        "rmx0hbmphinf-mx0hc48idm.jpg",
                                        "rmx0hbmphinf-mx0hdcnuk4.jpg"
-                                   ]
+                                   ],
+                        "final":  {
+                                      "kind":  "relics",
+                                      "lines":  [
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Le marbre des socles est frais sous votre main. Les os qui y reposent ont attendu des siècles qu\u0027on les retrouve.",
+                                                        "en":  "The marble of the plinths is cool under your hand. The bones resting on them waited centuries to be found."
+                                                    },
+                                                    {
+                                                        "on":  "ambient",
+                                                        "fr":  "Une fine poussière de fouille recouvre tout, jusqu\u0027au petit pinceau oublié au bord d\u0027un socle.",
+                                                        "en":  "A fine dust from the digs covers everything, down to a small brush forgotten on the edge of a plinth."
+                                                    }
+                                                ]
+                                  }
                     }
                 ],
     "checkpoints":  [
