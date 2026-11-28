@@ -31,6 +31,7 @@ local state               -- this character's saved values
 local deadCold, revivedAt -- cooled down by death / back to life since (GetTime)
 local swimStart
 local sitting, napping    -- sat down (X key, /sit) and napping (/sleep), until you move
+local napTime, napCold    -- this nap: seconds asleep, and how many of them cold
 local footSince, stopSince -- moving on foot since (GetTime), stopped since
 local sweaty              -- warm from a long walk in the cold: stopping will chill you
 local flightCold          -- the "wind bites up here" line already played on this flight
@@ -82,9 +83,12 @@ function E.Sitting() return sitting == true end
 
 function E.StandUp()
   if napping and state then
-    -- the wake-up line depends on how rested you are
-    Say(state.energy >= D.NAP_FULL and "napWakeFull" or "napWakeShort", nil, true)
+    -- the wake-up line depends on how you slept (mostly cold: stiff and shivering) and
+    -- how rested you are
+    local cold = (napTime or 0) > 20 and (napCold or 0) > napTime / 2
+    Say(cold and "napWakePoor" or state.energy >= D.NAP_FULL and "napWakeFull" or "napWakeShort", nil, true)
   end
+  napTime, napCold, E.napMissing = nil, nil, nil
   sitting, napping = false, false
 end
 
@@ -600,7 +604,6 @@ function E.Tick()
   if (moving or env.combat) and (sitting or napping) then E.StandUp() end
   -- (why: what's happening to your energy right now, for the Body tab's tooltip)
   local why, tempWhy, sickWhy = nil, nil, nil
-  local cosy = env.seatedAtFire or env.atFire or (env.resting and env.indoors)
   local rate, cap, any = 0, 0, false
   -- the fastest of what you're doing that can still take you higher
   local function rest(r, upTo, key)
@@ -608,7 +611,17 @@ function E.Tick()
     if state.energy < upTo and r > rate then rate, cap, why = r, upTo, key end
   end
   if napping then
-    if cosy then rest(D.NAP_RATE_COSY, 100, "napCosy") else rest(D.NAP_RATE, 100, "nap") end
+    -- a comfortable body sleeps faster: warm, dry, fed, not thirsty
+    local secs, missing = D.NAP_SECONDS, {}
+    local ts = state.tempState or "ok"
+    if ts == "ok" then secs = secs - D.NAP_SAVE.warm else missing[#missing + 1] = TEMP_RANK[ts] < 0 and "cold" or "hot" end
+    if state.wet <= 30 then secs = secs - D.NAP_SAVE.dry else missing[#missing + 1] = "wet" end
+    if state.hunger > 50 then secs = secs - D.NAP_SAVE.fed else missing[#missing + 1] = "hungry" end
+    if state.thirst > 50 then secs = secs - D.NAP_SAVE.hydrated else missing[#missing + 1] = "thirsty" end
+    E.napMissing = missing
+    napTime = (napTime or 0) + dt
+    if ts == "cold" or ts == "freezing" then napCold = (napCold or 0) + dt end
+    rest(100 / secs, 100, #missing == 0 and "napGood" or "napPoor")
   end
   if env.seatedAtFire then rest(0.15, D.REST_ENERGY_CAP, "fire") end
   if env.resting and env.indoors and not moving then rest(0.05, D.REST_ENERGY_CAP, "indoors") end
@@ -765,7 +778,14 @@ function E.BarTip(key)
     if why and T.energy[why] then
       local held = why == "still" or why == "hold" or why == "holdNap"
       local good = not held and why ~= "walk" and why ~= "ride" and why ~= "fight" and why ~= "swim"
-      add(T.energy[why], good and UP or held and NEUTRAL or DOWN)
+      local text = T.energy[why]
+      if why == "napPoor" then
+        -- what keeps you from sleeping well: you're cold, you're wet...
+        local names = {}
+        for _, k in ipairs(E.napMissing or {}) do names[#names + 1] = L.EL_NAP_MISSING[k] or k end
+        text = string.format(text, table.concat(names, ", "))
+      end
+      add(text, good and UP or held and NEUTRAL or DOWN)
     end
     if E.energyTempWhy then add(T.energy[E.energyTempWhy], DOWN) end
     if E.energySick then add(T.energy.sick, DOWN) end

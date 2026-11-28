@@ -925,8 +925,8 @@ L.EL_TIP = {
   falling = "Falling, towards: %s",
   steady  = "Steady: %s",
   energy = {
-    nap     = "+ Napping: you recover fast, all the way",
-    napCosy = "+ Napping at the inn or by the fire: you recover even faster",
+    napGood = "+ A comfortable nap: you recover fast, all the way",
+    napPoor = "+ A restless nap: %s",
     fire    = "+ By the fire: you recover up to 60%",
     afk     = "+ Dozing off: you recover up to 50%",
     meal    = "+ Eating or drinking rests you, up to 50%",
@@ -948,7 +948,8 @@ L.EL_TIP = {
 L.EL_MOVE_HINT    = "Click: details. Shift + drag: move."
 L.EL_OFF          = "The body comfort module is turned off. You can turn it back on in the Options tab."
 L.EL_PAGE_INTRO   = "How your character feels. Pure flavor: nothing here changes your stats."
-L.EL_PAGE_TIPS    = "Warm up: a campfire (sit right by it), an inn, any roof over your head, or keep moving.\nCool down: get indoors, wait for the night, take a swim.\nDry off: time, and much faster by a fire.\nThirst: drink anything. It drops faster in the heat.\nHunger: sit down and eat.\nEnergy: only sleep fully rests you: take a nap (/sleep), faster at an inn or by a fire. Resting indoors without moving (an inn, a house in town) or sitting by a campfire gets you up to 60%; eating, sitting down elsewhere or walking around town, up to 50%. Standing still just stops it dropping.\nRain soaks you outdoors, and cools the air."
+L.EL_PAGE_TIPS    = "Warm up: a campfire (sit right by it), an inn, any roof over your head, or keep moving.\nCool down: get indoors, wait for the night, take a swim.\nDry off: time, and much faster by a fire.\nThirst: drink anything. It drops faster in the heat.\nHunger: sit down and eat.\nEnergy: only sleep fully rests you: take a nap (/sleep), faster when you're warm, dry, fed and not thirsty. Resting indoors without moving (an inn, a house in town) or sitting by a campfire gets you up to 60%; eating, sitting down elsewhere or walking around town, up to 50%. Standing still just stops it dropping.\nRain soaks you outdoors, and cools the air."
+L.EL_NAP_MISSING = { cold = "you're cold", hot = "you're too hot", wet = "you're wet", hungry = "you're hungry", thirsty = "you're thirsty" }
 L.EL_GUIDE = table.concat({
   "|cffffd100Body comfort (Elements)|r",
   "Your character feels the cold, the heat, the water, thirst, hunger and tiredness, and tells you about it in the chat. The Body tab shows the details. (In Options, you can also show icons or bars by your portrait.)",

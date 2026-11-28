@@ -756,8 +756,11 @@ local TIRED_LIGHT_2 = { draft = true, always = true,
   fr = "Vous étouffez un petit bâillement." }
 
 -- Napping (/sleep): lying down, then waking up when you move (full or not quite)
-D.NAP_RATE = 0.5       -- energy points per second while napping (about 3 min from empty to full)
-D.NAP_RATE_COSY = 0.8  -- ...at an inn or by a fire (about 2 min): the only way to be fully rested is to sleep
+-- A nap takes you from empty to full in D.NAP_SECONDS, minus what each comfort saves
+-- (warm = your temperature is comfortable, dry = wetness 30 or less, fed / hydrated =
+-- hunger / thirst above 50): about 2 min when everything is right, 4 when nothing is.
+D.NAP_SECONDS = 240
+D.NAP_SAVE = { warm = 60, dry = 30, fed = 15, hydrated = 15 }
 D.REST_ENERGY_CAP = 60 -- an inn, a house in town, seated by a campfire: rest up to this (more takes a nap)
 D.NAP_FULL = 95        -- waking up at this much energy or more: "fully rested"
 D.SIT_RATE = 0.05      -- sitting down elsewhere than an inn or a campfire...
@@ -773,6 +776,9 @@ local NAP_START_FUR = { draft = true, always = true,
 local NAP_FULL_1 = { draft = true, always = true,
   en = "You stretch for a long time. You wake up feeling great: that little nap did you a world of good.",
   fr = "Vous vous étirez longuement. Vous vous réveillez en pleine forme : ce petit somme vous a fait un bien fou." }
+local NAP_POOR_1 = { draft = true, always = true, -- (a nap spent mostly cold)
+  en = "You wake up stiff and shivering. You're rested, though, more or less.",
+  fr = "Vous vous réveillez courbaturé{|e|·e} et frissonnant{|e|·e}. Reposé{|e|·e} quand même, plus ou moins." }
 local NAP_SHORT_1 = { draft = true, always = true,
   en = "You get up with a yawn. You'd gladly have slept a little longer.",
   fr = "Vous vous relevez en bâillant. Vous auriez bien dormi encore un peu." }
@@ -801,6 +807,7 @@ D.BODY_LINES = {
   napStart       = { NAP_START, NAP_START_FUR },
   napWakeFull    = { NAP_FULL_1 },
   napWakeShort   = { NAP_SHORT_1, NAP_SHORT_2 },
+  napWakePoor    = { NAP_POOR_1 },
   -- Walking in the cold (noted 2026-11-13): it warms you up (after 1 min 30 of walking where
   -- standing still would leave you cold), a long walk (8 min, air below 8°C) makes you
   -- sweat, and stopping after that chills you. Sweat and skin: not in an animal form.
