@@ -927,11 +927,11 @@ L.EL_TIP = {
   energy = {
     nap     = "+ Napping: you recover fast",
     fire    = "+ By the fire: you recover fully",
-    afk     = "+ Dozing off: you recover fully",
+    afk     = "+ Dozing off: you recover up to 50%",
     meal    = "+ Eating or drinking rests you",
     indoors = "+ Resting indoors: you recover fully",
-    town    = "+ In town: you get your breath back, up to 60%",
-    sit     = "+ Sitting down: you recover up to 60%",
+    town    = "+ In town: you get your breath back, up to 50%",
+    sit     = "+ Sitting down: you recover up to 50%",
     still   = "Standing still: you're not getting more tired",
     hold    = "Your energy holds: for more rest, an inn, a campfire or a nap",
     walk    = "- Walking tires you",
@@ -946,7 +946,7 @@ L.EL_TIP = {
 L.EL_MOVE_HINT    = "Click: details. Shift + drag: move."
 L.EL_OFF          = "The body comfort module is turned off. You can turn it back on in the Options tab."
 L.EL_PAGE_INTRO   = "How your character feels. Pure flavor: nothing here changes your stats."
-L.EL_PAGE_TIPS    = "Warm up: a campfire (sit right by it), an inn, any roof over your head, or keep moving.\nCool down: get indoors, wait for the night, take a swim.\nDry off: time, and much faster by a fire.\nThirst: drink anything. It drops faster in the heat.\nHunger: sit down and eat.\nEnergy: rest indoors without moving (an inn, a house in town), sit by a campfire, or take a nap (/sleep). Walking around town or sitting down elsewhere helps a little (up to 60%); standing still just stops it dropping.\nRain soaks you outdoors, and cools the air."
+L.EL_PAGE_TIPS    = "Warm up: a campfire (sit right by it), an inn, any roof over your head, or keep moving.\nCool down: get indoors, wait for the night, take a swim.\nDry off: time, and much faster by a fire.\nThirst: drink anything. It drops faster in the heat.\nHunger: sit down and eat.\nEnergy: rest indoors without moving (an inn, a house in town), sit by a campfire, or take a nap (/sleep). Walking around town or sitting down elsewhere helps a little (up to 50%); standing still just stops it dropping.\nRain soaks you outdoors, and cools the air."
 L.EL_GUIDE = table.concat({
   "|cffffd100Body comfort (Elements)|r",
   "Your character feels the cold, the heat, the water, thirst, hunger and tiredness, and tells you about it in the chat. The Body tab shows the details. (In Options, you can also show icons or bars by your portrait.)",

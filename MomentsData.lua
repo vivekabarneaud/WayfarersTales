@@ -759,7 +759,7 @@ local TIRED_LIGHT_2 = { draft = true, always = true,
 D.NAP_RATE = 0.5       -- energy points per second while napping (about 3 min from empty to full)
 D.NAP_FULL = 95        -- waking up at this much energy or more: "fully rested"
 D.SIT_RATE = 0.05      -- sitting down elsewhere than an inn or a campfire...
-D.SIT_ENERGY_CAP = 60  -- ...helps a little, up to this
+D.SIT_ENERGY_CAP = 50  -- ...helps a little, up to this (so does dozing off AFK, and wandering around town)
 local NAP_START = { draft = true, always = true,
   en = "You lie down and close your eyes. Just a few minutes...",
   fr = "Vous vous allongez et fermez les yeux. Juste quelques minutes…",

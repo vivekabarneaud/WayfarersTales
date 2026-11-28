@@ -592,28 +592,28 @@ function E.Tick()
 
   -- Energy: ~2h of adventuring from rested to exhausted.
   -- Fully rested: indoors and still in a resting place (an inn, a house in town), sitting
-  -- by a campfire, eating or drinking, dozing off (AFK), or napping (/sleep, fast).
-  -- Up to 60 only: anywhere else in town, or sitting down elsewhere.
+  -- by a campfire, eating or drinking, or napping (/sleep, fast).
+  -- Up to 50 only (D.SIT_ENERGY_CAP): anywhere else in town, sitting down elsewhere, dozing off (AFK).
   -- Standing still only stops the drop.
   if (moving or env.combat) and (sitting or napping) then E.StandUp() end
   -- (why: what's happening to your energy right now, for the Body tab's tooltip)
   local recover, why, tempWhy, sickWhy = 0, nil, nil, nil
   local function rest(rate, key) if rate > recover then recover, why = rate, key end end
   if env.seatedAtFire then rest(0.15, "fire") end
-  if env.afk then rest(0.1, "afk") end
   if env.eating or env.drinking then rest(0.08, "meal") end
   if env.resting and env.indoors and not moving then rest(0.05, "indoors") end
   if napping then rest(D.NAP_RATE, "nap") end
   if recover > 0 then
     state.energy = Clamp(state.energy + recover * dt)
   elseif env.resting then
-    -- in town: you get your breath back, up to 60 (above that, it holds)
+    -- in town: you get your breath back, up to 50 (above that, it holds)
     why = state.energy < D.SIT_ENERGY_CAP and "town" or "hold"
     if state.energy < D.SIT_ENERGY_CAP then
       state.energy = math.min(D.SIT_ENERGY_CAP, state.energy + 0.05 * dt)
     end
-  elseif sitting then
-    why = state.energy < D.SIT_ENERGY_CAP and "sit" or "hold"
+  elseif sitting or env.afk then
+    -- (dozing off AFK: like sitting down, not a real night's rest)
+    why = state.energy < D.SIT_ENERGY_CAP and (sitting and "sit" or "afk") or "hold"
     if state.energy < D.SIT_ENERGY_CAP then
       state.energy = math.min(D.SIT_ENERGY_CAP, state.energy + D.SIT_RATE * dt)
     end
