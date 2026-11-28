@@ -3,7 +3,7 @@
 window.WT_REGIONS = {
     "version":  1,
     "grid":  200,
-    "savedAt":  "2026-11-26T19:24:24.568Z",
+    "savedAt":  "2026-11-28T14:05:33.429Z",
     "regions":  [
                     {
                         "id":  "rmwtkep3lgh9",
@@ -363,7 +363,7 @@ window.WT_REGIONS = {
                                                         "when":  {
                                                                      "indoors":  false
                                                                  },
-                                                        "fr":  "Le vent apporte une fumée qui sent le poil brûlé et l'os calciné. Mieux vaut ne pas se demander ce que brûlent les worgens.",
+                                                        "fr":  "Le vent apporte une fumée qui sent le poil brûlé et l\u0027os calciné. Mieux vaut ne pas se demander ce que brûlent les worgens.",
                                                         "en":  "The wind carries a smoke that smells of burnt hair and bone. Better not to wonder what the worgens are burning."
                                                     },
                                                     {
@@ -469,6 +469,165 @@ window.WT_REGIONS = {
                                                     }
                                                 ]
                                   }
+                    },
+                    {
+                        "id":  "rmwxznu5foqt",
+                        "zone":  1440,
+                        "name":  "Ruines de Chimétoile",
+                        "note":  "gloomy, there  is a donut shaped lake with an island in the middle, with ancient ruins (elven?).  The ground is mostly moss, more than the other places in ashenvale, and there are moss elementals roaming.",
+                        "status":  "note",
+                        "color":  "#e6194b",
+                        "cells":  "jsx.4.5f.6.5d.8.5b.a.5a.a.5a.b.58.c.58.c.58.b.59.b.59.b.5a.9.5c.7.5f.4.91v",
+                        "photos":  [
+                                       "rmwxznu5foqt-mwxzopx9hu.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmwy0fkvm5f3",
+                        "zone":  1431,
+                        "name":  "Tranquil gardens cemetery",
+                        "note":  "Very gloomy and misty graveyard with lit torches, skeletons roaming around and a ghoul in the building. There are many tombstones with \"tombeline\" plant growing.",
+                        "status":  "note",
+                        "color":  "#f032e6",
+                        "cells":  "khr.2.5g.6.5d.8.5b.a.5a.a.5a.a.59.c.58.c.58.c.59.b.5a.a.5a.a.5b.8.5d.6.5f.3.87i",
+                        "photos":  [
+                                       "rmwy0fkvm5f3-mwy0g4ona6.jpg",
+                                       "rmwy0fkvm5f3-mwy0hpqw2i.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0acq2s65i",
+                        "zone":  1431,
+                        "name":  "Ogre cave",
+                        "note":  "It should be hot in here. There is meat hanging from iron hooks. There are little smoke coming from the earth (little volcanoes or something?) and it is lit by many torches",
+                        "status":  "note",
+                        "color":  "#bfef45",
+                        "cells":  "nnx.1.5i.3.5h.4.5g.4.5g.5.5f.5.5f.5.5f.4.5g.4.5h.2.5t5",
+                        "photos":  [
+                                       "rmx0acq2s65i-mx0aewxcyp.jpg",
+                                       "rmx0acq2s65i-mx0afhcyd8.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0amavcxx9",
+                        "zone":  1431,
+                        "name":  "Catacombs",
+                        "note":  "",
+                        "status":  "note",
+                        "color":  "#fabed4",
+                        "cells":  "adi.2.5i.3.5g.4.5g.4.5g.4.5g.3.5i.2.jk8",
+                        "photos":  [
+                                       "rmx0amavcxx9-mx0ammsr1f.jpg",
+                                       "rmx0amavcxx9-mx0amx29qb.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0cw05v2ls",
+                        "zone":  1431,
+                        "name":  "Little patch of mushrooms",
+                        "note":  "Just a little patch of mushrooms next to the path that i found cool.",
+                        "status":  "note",
+                        "color":  "#469990",
+                        "cells":  "9dc.1.5j.2.5h.3.5h.3.5i.2.kvi",
+                        "photos":  [
+                                       "rmx0cw05v2ls-mx0cwehu2z.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0f5c31iyb",
+                        "zone":  1455,
+                        "name":  "Tinker Town",
+                        "note":  "Gnome district with giant cogs moving in the middle, steampunk pipes and big pumps, barrels of oil. The floor is metal, everything is metal. There is a firework vendor, alchemy and engineering masters. It\u0027s pretty far from the forge so maybe it could be less hot in here (currently is 28°C)",
+                        "status":  "note",
+                        "color":  "#e6194b",
+                        "cells":  "d2e.3.5h.3.5h.4.5g.5.5f.a.53.7.1.a.52.i.51.k.4z.l.2.1.4w.l.1.3.4v.p.4v.p.4u.q.4u.p.4v.p.4v.o.4x.m.4z.l.50.k.51.3.1.g.56.f.55.f.54.g.53.h.52.h.52.f.55.6.1.7.56.5.3.5.58.3.dh6",
+                        "photos":  [
+                                       "rmx0f5c31iyb-mx0f67z8je.jpg",
+                                       "rmx0f5c31iyb-mx0f8zy08k.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0faduxnfr",
+                        "zone":  1455,
+                        "name":  "Military ward center",
+                        "note":  "Steaming hot coals in the middle, temperature should rise",
+                        "status":  "note",
+                        "color":  "#3cb44b",
+                        "cells":  "luq.5.5e.8.5b.a.59.c.57.d.57.e.56.e.55.g.54.g.54.g.54.g.54.g.54.g.54.g.55.f.55.f.55.f.56.e.56.e.56.d.57.b.5a.9.5c.8.5d.5.5gh"
+                    },
+                    {
+                        "id":  "rmx0fdputxqo",
+                        "zone":  1455,
+                        "name":  "Center of the great forge",
+                        "note":  "I think it should be near 50°C around here",
+                        "status":  "note",
+                        "color":  "#4363d8",
+                        "cells":  "b1b.1.5i.3.5g.6.5d.7.5c.9.5a.b.58.c.58.c.57.d.57.c.58.c.57.d.57.c.57.d.57.d.57.c.57.d.57.c.57.d.58.c.58.b.5a.9.5b.9.5c.7.5d.6.5e.5.5g.4.ftg",
+                        "photos":  [
+                                       "rmx0fdputxqo-mx0fei73js.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0flbl8fjp",
+                        "zone":  1455,
+                        "name":  "The grid",
+                        "note":  "You walk on metal threads right above lava. It\u0027s hot, and impressive",
+                        "status":  "note",
+                        "color":  "#f58231",
+                        "cells":  "azr.1.5j.1.5i.2.5i.2.5i.2.5i.1.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5h.3.5h.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5i.2.5j.1.5j.2.5i.2.5i.2.5i.2.5j.1.5j.1.5j.1.5j.2.5i.2.5i.2.5i.2.5i.2.5j.1.5j.1.5j.2.5i.2.5i.2.5j.1.rt.2.5i.2.5i.2.5i.2.5j.2.5i.2.5j.2.5i.2.5j.2.5i.2.5j.2.5i.1.ma.1.5j.2.5i.2.5j.2.5i.3.5i.2.5j.2.5j.3.5h.3.5i.2.gr.1.5i.3.5i.3.5i.3.5i.3.5i.4.5h.4.5i.4.5h.5.5h.6.5g.7.5f.a.8.1.54.g.58.c.565",
+                        "photos":  [
+                                       "rmx0flbl8fjp-mx0hfkjym0.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0frl4smtx",
+                        "zone":  1455,
+                        "name":  "The mystic ward",
+                        "note":  "Could be fresher, there is a basin in the middle",
+                        "status":  "note",
+                        "color":  "#911eb4",
+                        "cells":  "2zd.2.5g.7.5c.9.5b.a.59.b.59.c.57.d.57.d.56.e.55.f.54.g.53.h.51.j.4z.l.4y.l.4y.l.4y.m.4x.m.4y.l.4y.m.4y.m.4y.l.4z.l.4z.l.4z.k.50.k.50.j.52.h.53.g.55.c.59.6.5g.2.n3u",
+                        "photos":  [
+                                       "rmx0frl4smtx-mx0fse1t2h.jpg",
+                                       "rmx0frl4smtx-mx0fspgpqo.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0ftmhkkrm",
+                        "zone":  1455,
+                        "name":  "Forlorn cavern",
+                        "note":  "Maybe the freshest place. Lit by braseros but is crude and dark and there is water.",
+                        "status":  "note",
+                        "color":  "#42d4f4",
+                        "cells":  "2jk.c.52.3.1.f.4z.m.4y.m.4x.n.4x.n.4x.n.4x.n.4x.m.4z.l.4z.k.51.d.57.c.58.c.58.c.57.d.57.c.58.c.58.c.58.c.58.c.58.c.58.b.59.b.59.b.59.a.5a.9.5c.8.5d.6.o00",
+                        "photos":  [
+                                       "rmx0ftmhkkrm-mx0fufm9yb.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0h9bvyqzm",
+                        "zone":  1455,
+                        "name":  "The library",
+                        "note":  "quiet, there are books everywhere, with many stories we can actually read. ",
+                        "status":  "note",
+                        "color":  "#f032e6",
+                        "cells":  "29y.4.5f.6.5e.7.5c.9.5b.9.5b.9.5a.a.5a.a.5b.9.5b.9.5b.8.5c.8.5d.6.5f.4.qku",
+                        "photos":  [
+                                       "rmx0h9bvyqzm-mx0h9zwo2w.jpg"
+                                   ]
+                    },
+                    {
+                        "id":  "rmx0hbmphinf",
+                        "zone":  1455,
+                        "name":  "Archaeology district",
+                        "note":  "There are relics, skeletons, very precious things from the past.",
+                        "status":  "note",
+                        "color":  "#bfef45",
+                        "cells":  "k8.3.5g.5.5e.7.5d.7.5c.9.5b.a.5a.b.59.b.59.c.58.d.58.d.57.e.57.e.59.b.59.c.59.b.5a.b.5a.a.5a.b.5b.a.5a.a.5b.a.5b.a.5a.a.5b.a.5a.a.5b.a.5b.9.5b.a.5b.9.5b.a.5b.9.5c.9.5b.9.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.9.5c.8.5c.8.5c.8.5d.7.5d.7.5e.5.5f.5.5h.1.l0s",
+                        "photos":  [
+                                       "rmx0hbmphinf-mx0hc48idm.jpg",
+                                       "rmx0hbmphinf-mx0hdcnuk4.jpg"
+                                   ]
                     }
                 ],
     "checkpoints":  [

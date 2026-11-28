@@ -234,6 +234,17 @@ function decode(s) {
 }
 
 // ---------- state ----------
+// The page's own regions.js is where Claude writes approvals and final lines. Another copy
+// (unsaved changes from an earlier visit, an opened file, a save elsewhere) may be older:
+// whatever gets loaded, a region keeps its approval and final lines from this file.
+const PAGE_REGIONS = new Map(((window.WT_REGIONS || {}).regions || []).map(r => [r.id, JSON.parse(JSON.stringify(r))]));
+function keepClaudeFields(d) {
+  for (const r of (d && d.regions) || []) {
+    const m = PAGE_REGIONS.get(r.id);
+    if (m && m.final && !r.final) { r.final = m.final; r.status = m.status; if (m.proposal) r.proposal = m.proposal; }
+  }
+  return d;
+}
 let data = normalize(window.WT_REGIONS);
 const bitmaps = new Map();   // region id -> Uint8Array
 const layers = new Map();    // region id -> { canvas, ctx, img }
@@ -654,7 +665,7 @@ async function openFile() {
   if (handle) { saveHandle = handle; idbSet("save", handle); }
   markSaved();
 }
-function loadData(d) { data = normalize(d); bitmaps.clear(); layers.clear(); undo.length = 0; selId = null; renderZones(); setZone(zone); }
+function loadData(d) { data = normalize(keepClaudeFields(d)); bitmaps.clear(); layers.clear(); undo.length = 0; selId = null; renderZones(); setZone(zone); }
 
 // ---------- misc UI ----------
 function flash(msg) { const b = $("banner"); b.innerHTML = esc(msg); b.classList.add("show"); clearTimeout(flash.t); flash.t = setTimeout(() => b.classList.remove("show"), 5000); }
