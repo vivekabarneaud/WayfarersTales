@@ -1663,6 +1663,9 @@ D.MOMENTS.eatSpiderCake = {
   { draft = true,
     en = "You bite warily into your {item}. The spices sting your tongue, the meat melts… and you take another bite without thinking.",
     fr = "Vous mordez avec méfiance dans votre {item}. Les épices piquent la langue, la chair fond… et vous reprenez une bouchée sans réfléchir." },
+  { draft = true,
+    en = "Eight legs, no regrets: the spices worked wonders.",
+    fr = "Huit pattes, zéro regret : les épices ont fait des miracles." },
 }
 
 -- NPC personalities (2026-11-14): an NPC with one (D.NPCS[id].persona) gets these "you're a
