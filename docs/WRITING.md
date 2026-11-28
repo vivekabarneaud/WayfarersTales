@@ -30,6 +30,10 @@ player how to feel, and make every line end the same way. The detail is stronger
 A reaction is welcome when it's the **body**: you raise your voice, you squint, you walk
 faster, your stomach wakes up. Not a comment, not a joke.
 
+This is for **ambience** (places, weather, the world around you). **Food and everyday
+moments can have humour**, puns and a wink, especially unappetizing food: « Ça cale, et
+c'est à peu près tout » is welcome there.
+
 ## Variety
 
 - **Length**: some lines are six words and one sense. Others are longer, with some lore.
